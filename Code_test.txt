@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Important Question 😄</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        text-align:center;
+        margin-top:100px;
+        background:#ffe6f0;
+    }
+
+    h1{
+        font-size:40px;
+    }
+
+    button{
+        padding:15px 30px;
+        font-size:20px;
+        margin:20px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+    }
+
+    #yes{
+        background:#28a745;
+        color:white;
+    }
+
+    #no{
+        background:#dc3545;
+        color:white;
+        position:absolute;
+    }
+
+    #message{
+        font-size:28px;
+        color:#ff1493;
+        margin-top:40px;
+        font-weight:bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you go out with me? ❤️</h1>
+
+<button id="yes" onclick="sayYes()">YES 😍</button>
+<button id="no" onmouseover="moveNo()">NO 😜</button>
+
+<div id="message"></div>
+
+<script>
+
+let funnyTexts = [
+"Are you sure? Think again! 🤔",
+"Wrong answer detected 🚨",
+"I'll pretend you didn't click that 😆",
+"System error… YES required 😂",
+"You dropped this 👑 (press YES)",
+"Nice try 😏",
+"That button is broken anyway 😜"
+];
+
+function sayYes(){
+    document.getElementById("message").innerHTML =
+    "Yayyyyy!! Best decision ever 🎉❤️";
+}
+
+function moveNo(){
+    let button = document.getElementById("no");
+
+    let x = Math.random() * window.innerWidth * 0.8;
+    let y = Math.random() * window.innerHeight * 0.8;
+
+    button.style.left = `${x}px`;
+    button.style.top = `${y}px`;
+
+    let randomText = funnyTexts[Math.floor(Math.random()*funnyTexts.length)];
+
+    document.getElementById("message").innerHTML = randomText;
+}
+
+</script>
+
+</body>
+</html>
